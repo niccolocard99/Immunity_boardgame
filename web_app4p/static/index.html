@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Immunity - 4 Player Mode</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="logo">IMMUNITY <span class="mode-badge">4P CO-OP</span></div>
+            <div class="stats-bar">
+                <div class="stat">Turn: <span id="turn">1</span></div>
+                <div class="stat danger">Infection: <span id="infection">0</span></div>
+                <div class="stat danger">Damage: <span id="damage">0</span>/<span id="max-damage">50</span></div>
+            </div>
+            <div class="current-player-indicator">
+                <span id="current-player-name">Player 1</span>'s Turn
+            </div>
+            <div class="controls">
+                <button onclick="passTurn()" class="btn-pass">Pass Turn</button>
+                <button onclick="resetGame()" class="btn-reset">Reset</button>
+                <button onclick="debugSetup()" class="btn-debug">Debug</button>
+            </div>
+        </header>
+
+        <main>
+            <section id="board-section">
+                <h2>Infection Status</h2>
+                <div class="status-container">
+                    <div id="infection-piles" class="piles-container">
+                        <!-- Piles rendered here -->
+                    </div>
+                    <div class="advanced-stats">
+                        <div class="stat-box">
+                            <span class="stat-label">Infectivity</span>
+                            <div id="infectivity-visual" class="visual-bar large"></div>
+                            <span id="infectivity" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Gravity</span>
+                            <div id="gravity-visual" class="visual-bar large"></div>
+                            <span id="gravity" class="stat-value">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Player Tabs -->
+            <section id="players-section">
+                <div class="player-tabs">
+                    <button class="player-tab active" data-player="0" onclick="switchPlayerView(0)">
+                        <span class="player-dot p1"></span>Player 1
+                        <span class="player-stats-mini"></span>
+                    </button>
+                    <button class="player-tab" data-player="1" onclick="switchPlayerView(1)">
+                        <span class="player-dot p2"></span>Player 2
+                        <span class="player-stats-mini"></span>
+                    </button>
+                    <button class="player-tab" data-player="2" onclick="switchPlayerView(2)">
+                        <span class="player-dot p3"></span>Player 3
+                        <span class="player-stats-mini"></span>
+                    </button>
+                    <button class="player-tab" data-player="3" onclick="switchPlayerView(3)">
+                        <span class="player-dot p4"></span>Player 4
+                        <span class="player-stats-mini"></span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Selected Player's Board -->
+            <section id="player-board">
+                <div class="player-info-bar">
+                    <div class="stat">Cytokines: <span id="player-cytokines">0</span></div>
+                    <div class="stat action">Actions: <span id="player-actions">0</span></div>
+                </div>
+
+                <div class="deployed-section">
+                    <h2><span id="viewed-player-name">Player 1</span>'s Deployed Cells</h2>
+                    <div id="deployed-cards" class="card-container">
+                        <!-- Deployed cards rendered here -->
+                    </div>
+                </div>
+
+                <div class="hand-section">
+                    <h2><span id="viewed-player-name-hand">Player 1</span>'s Hand</h2>
+                    <div id="hand-cards" class="card-container">
+                        <!-- Hand cards rendered here -->
+                    </div>
+                </div>
+            </section>
+
+            <section id="shop-section">
+                <h2>Cytokine Shop</h2>
+                <div id="shop-cards" class="card-container">
+                    <!-- Shop cards rendered here -->
+                </div>
+            </section>
+        </main>
+
+        <aside id="logs-sidebar">
+            <h2>Mission Logs</h2>
+            <div id="logs-content">
+                <!-- Logs rendered here -->
+            </div>
+        </aside>
+    </div>
+
+    <div id="game-over-modal" class="modal hidden">
+        <div class="modal-content">
+            <h1 id="game-over-title">GAME OVER</h1>
+            <p id="game-over-message"></p>
+            <button onclick="resetGame()">Play Again</button>
+        </div>
+    </div>
+
+    <div id="target-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Select Target</h2>
+            <p>Select a card to target with this ability (from any player):</p>
+            <div id="target-list" class="card-container mini"></div>
+            <div class="modal-actions">
+                <button onclick="cancelTarget()" class="btn-cancel">Cancel</button>
+                <button onclick="confirmTarget(null)" class="btn-skip">No Target</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
